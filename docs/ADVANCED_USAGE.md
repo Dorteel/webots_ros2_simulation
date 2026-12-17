@@ -1,7 +1,7 @@
 # Advanced workflows (historical notes)
 
 Run commands from the repository root. These notes preserve earlier mapping,
-semantic-map and task workflows. Use the current [README](../README.md) profiles
+semantic-map and task workflows. Use the current [README2](../README2.md) profiles
 for installation/building; historical runtime claims below have not all been
 revalidated.
 

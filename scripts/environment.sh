@@ -13,7 +13,7 @@ simulation_environment() {
     }
     for command in ros2 rosdep colcon python3 timeout setsid cmake cc c++ make; do
         command -v "$command" >/dev/null || {
-            echo "Missing $command. See README.md fresh installation instructions." >&2; return 2;
+            echo "Missing $command. See README2.md fresh installation instructions." >&2; return 2;
         }
     done
 }

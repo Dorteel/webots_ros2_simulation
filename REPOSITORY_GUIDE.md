@@ -1,7 +1,7 @@
 # Returning to the TIAGo apartment simulation
 
 This guide describes the legacy `run_tiago_simulation.sh` workflow.
-For robot-agnostic worlds use `run_simulation.sh`; see the generic sections in README.md.
+For robot-agnostic worlds use `run_simulation.sh`; see the generic sections in README2.md.
 
 This is a Webots R2025a apartment with a ROS 2 Jazzy bridge, optional Nav2
 navigation, SLAM/frontier exploration, and simulated object interactions.
@@ -86,7 +86,7 @@ laser_filters and RViz; mapping additionally needs SLAM Toolbox. World PROTO URL
 need network access on first use unless already cached. Webots needs working
 graphics/display support, including for camera rendering.
 
-Use the [README installation instructions](README.md#fresh-installation) and
+Use the [README2 installation instructions](README2.md#fresh-installation) and
 `install-dependencies.sh` to install the selected profile with rosdep. Install
 Webots using `install-webots.sh` or the manual procedure. The ROS driver resolves
 `ROS2_WEBOTS_HOME`, `WEBOTS_HOME`, then its standard locations (including the

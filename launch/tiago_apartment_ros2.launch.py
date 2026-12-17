@@ -22,9 +22,18 @@ def _start_apartment(context):
     robot_urdf = Path(LaunchConfiguration('robot_urdf').perform(context))
     world = Path(LaunchConfiguration('world').perform(context))
     # Give Webots and its external controllers the same free port, even if an older simulation is open.
-    with socket.socket() as probe:
-        probe.bind(('127.0.0.1', 0))
-        port = str(probe.getsockname()[1])
+    # An explicit port lets the browser service connect to the W3D stream on it.
+    port = LaunchConfiguration('port').perform(context)
+    if port:
+        if not port.isdigit() or not 0 < int(port) < 65536:
+            raise ValueError('port must be an integer between 1 and 65535')
+    else:
+        with socket.socket() as probe:
+            probe.bind(('127.0.0.1', 0))
+            port = str(probe.getsockname()[1])
+    stream = LaunchConfiguration('stream').perform(context).lower() in ('true', '1')
+    # Streaming also forwards controller output, which the browser service uses for readiness.
+    stream_options = ['--stream=w3d', '--minimize', '--stdout', '--stderr'] if stream else []
 
     webots = ExecuteProcess(
         additional_env={
@@ -37,6 +46,7 @@ def _start_apartment(context):
             '--batch',
             f'--port={port}',
             '--mode=realtime',
+            *stream_options,
             str(world),
         ],
         output='screen',
@@ -100,5 +110,8 @@ def generate_launch_description():
         DeclareLaunchArgument('mapping_doors_status_topic', default_value=''),
         DeclareLaunchArgument('scan_topic', default_value='/scan'),
         DeclareLaunchArgument('robot_urdf', default_value=str(project / 'config/tiago_webots_wheels.urdf')),
+        DeclareLaunchArgument('port', default_value='', description='Webots port; blank chooses a free port'),
+        DeclareLaunchArgument('stream', default_value='false', choices=['true', 'false'],
+                              description='Serve the W3D browser stream on port'),
         OpaqueFunction(function=_start_apartment),
     ])

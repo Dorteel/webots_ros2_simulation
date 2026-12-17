@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>webots_browser</name>
+  <version>0.1.0</version>
+  <description>Shared browser viewer and lifecycle service for repository Webots worlds.</description>
+  <maintainer email="maintainer@example.com">Project Maintainer</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>python3</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

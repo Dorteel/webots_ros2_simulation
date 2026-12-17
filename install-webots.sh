@@ -89,7 +89,7 @@ PY
     sudo apt-get update -o APT::Update::Error-Mode=any || fail 'Cyberbotics APT update failed; check network/signature errors and retry.'
     # Never silently move to a newer release or downgrade an existing newer one.
     version=$(apt-cache madison webots | awk '$3 ~ /^(R)?2025a([+~.:-]|$)/ {print $3; exit}')
-    [[ -n $version ]] || fail 'No Webots R2025a package is available from APT. Use the official R2025a .deb/manual method in README.md.'
+    [[ -n $version ]] || fail 'No Webots R2025a package is available from APT. Use the official R2025a .deb/manual method in README2.md.'
     sudo apt-get install "webots=$version" || fail 'Webots install failed; check APT errors (no automatic downgrade is allowed).'
 fi
 sudo apt-get install ros-jazzy-webots-ros2 || fail 'ROS bridge installation failed. Check the official ROS 2 Jazzy APT source and network.'

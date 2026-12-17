@@ -2,7 +2,7 @@
 > legacy workflow, now invoked with `run_tiago_simulation.sh`. Historical results
 > are unchanged. The current launcher defaults to the multi-robot apartment;
 > use `--profile generic` for the empty world. Historical names below predate
-> the sequential namespaces and motor IDs; see README.md for current commands.
+> the sequential namespaces and motor IDs; see README2.md for current commands.
 
 # Validation — environment reproducibility update, 2026-10-15
 

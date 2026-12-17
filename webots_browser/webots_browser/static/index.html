@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Webots · Simulation lab</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div><small>SIMULATION LAB</small><h1>Webots browser simulator</h1></div>
+    <div class="controls">
+      <label>Environment <select id="world" aria-label="Environment"></select></label>
+      <button id="load">Load / restart</button>
+      <button id="stop">Stop</button>
+    </div>
+  </header>
+  <div class="status"><span id="status" role="status">Connecting to service…</span>
+    <span id="world-note"></span>
+    <span id="mode">Shared session · W3D live stream</span></div>
+  <div class="workspace">
+    <div class="stage">
+      <main><webots-view></webots-view></main>
+      <div id="chat-resize" role="separator" aria-orientation="horizontal" aria-label="Resize chat"
+        title="Drag to resize the chat" tabindex="0" hidden></div>
+      <section id="chat" hidden aria-label="Chat">
+        <div class="chat-head"><strong>Chat</strong><small id="chat-topic"></small></div>
+        <ol id="chat-log" aria-live="polite"></ol>
+        <form id="chat-form">
+          <textarea id="chat-input" rows="2" maxlength="2000" required
+            placeholder="Message to the robot… (Enter sends, Shift+Enter for a new line)"></textarea>
+          <button id="chat-send" type="submit">Send</button>
+        </form>
+      </section>
+    </div>
+    <aside id="ros-panel" hidden aria-label="ROS">
+      <h2>Robots <small>motor commands</small></h2>
+      <div id="ros-robots"></div>
+      <datalist id="ros-robot-names"></datalist>
+      <h2>Drive <small>velocity commands</small></h2>
+      <div id="ros-drive"></div>
+      <h2>Actions <small>simulation_actions</small></h2>
+      <form id="ros-action-form">
+        <select id="ros-action" aria-label="Action"></select>
+        <div id="ros-action-fields"></div>
+        <button id="ros-action-send" type="submit">Send goal</button>
+      </form>
+      <h2>Sensors <small>live topics</small></h2>
+      <select id="ros-topic" aria-label="Add topic"></select>
+      <div id="ros-tiles"></div>
+      <h2>Log</h2>
+      <ol id="ros-log"></ol>
+    </aside>
+  </div>
+  <footer>Drag to explore the scene. Refresh reconnects to the running world.
+    Load / restart applies world-file edits for everyone connected.</footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -61,6 +61,25 @@ def randomized_world(world, seed_text):
     return generated
 
 
+def webots_port(context):
+    """Explicit port for browser streaming; otherwise a free one, as before."""
+    requested = LaunchConfiguration('port').perform(context)
+    if requested:
+        if not requested.isdigit() or not 0 < int(requested) < 65536:
+            raise ValueError('port must be an integer between 1 and 65535')
+        return requested
+    with socket.socket() as probe:
+        probe.bind(('127.0.0.1', 0))
+        return str(probe.getsockname()[1])
+
+
+def stream_options(context):
+    """Webots serves extern controllers and the W3D browser stream on one port."""
+    if LaunchConfiguration('stream').perform(context).lower() not in ('true', '1'):
+        return []
+    return ['--stream=w3d', '--minimize']
+
+
 def start(context):
     root = Path(__file__).resolve().parents[1]
     spec = importlib.util.spec_from_file_location('generic_webots_path', root / 'scripts/webots_path.py')
@@ -78,12 +97,10 @@ def start(context):
     robot_arg = LaunchConfiguration('robots').perform(context)
     names = json.loads(robot_arg) if robot_arg else (['TIAGo', 'TurtleBot'] if multi else [])
     namespaces = robot_namespaces(names)
-    with socket.socket() as probe:
-        probe.bind(('127.0.0.1', 0))
-        port = str(probe.getsockname()[1])
+    port = webots_port(context)
     process = ExecuteProcess(cmd=[str(executable), '--batch', '--stdout', '--stderr',
                                   '--mode=realtime', '--port=' + port,
-                                  str(world)], output='screen')
+                                  *stream_options(context), str(world)], output='screen')
     drivers = [WebotsController(
         robot_name=name, namespace=namespace, port=port,
         remappings=[('__node', 'driver'), ('/remove_urdf_robot', 'remove_urdf_robot')],
@@ -102,5 +119,7 @@ def generate_launch_description():
         DeclareLaunchArgument('world', default_value='', description='World override; defaults to scenario world'),
         DeclareLaunchArgument('seed', default_value='', description='Integer spawn seed; blank chooses and prints a random seed'),
         DeclareLaunchArgument('robots', default_value='', description='JSON list of Webots names (type shorthand) or {name, type} objects'),
+        DeclareLaunchArgument('port', default_value='', description='Webots port for extern controllers and streaming; blank chooses a free port'),
+        DeclareLaunchArgument('stream', default_value='false', choices=['true', 'false'], description='Serve the W3D browser stream on port'),
         OpaqueFunction(function=start),
     ])
